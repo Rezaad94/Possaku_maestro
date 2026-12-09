@@ -109,14 +109,26 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Check required secrets
+        env:
+          PHONE_NUMBER: ${{ secrets.POSSAKU_PHONE_NUMBER }}
+          PIN: ${{ secrets.POSSAKU_PIN }}
+        run: |
+          if [ -z "$PHONE_NUMBER" ] || [ -z "$PIN" ]; then
+            echo "::error::Secret POSSAKU_PHONE_NUMBER / POSSAKU_PIN belum diisi. Tambahkan di Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "✅ Secrets tersedia"
+
       - name: Enable KVM Hardware Acceleration
         run: |
-          echo "Configuring /dev/kvm permissions for hardware virtualization..."
-          sudo chmod 666 /dev/kvm || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
           ls -la /dev/kvm
 
       - name: Set up Java JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -158,15 +170,6 @@ jobs:
       - name: Make Scripts Executable
         run: |
           chmod +x run_detailed_test.sh run_suite.sh restore_internet.sh generate_ci_summary.py download_apk.sh run_ci.sh
-
-      - name: Cache AVD Snapshot
-        uses: actions/cache@v4
-        id: avd-cache
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-30-google-apis-x86_64-linux
 
       - name: Create AVD and Run Maestro Tests
         uses: reactivecircus/android-emulator-runner@v2

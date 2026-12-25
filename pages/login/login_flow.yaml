@@ -45,7 +45,7 @@ appId: com.cloudiex.possaku
       visible: ".*Masalah koneksi.*"
     commands:
       - tapOn:
-          point: "540,1160"
+          point: "50%,48%"  # relatif terhadap layar, aman di resolusi berbeda (dulu 540,1160 @1080x2400)
       - runScript:
           file: ../../pages/delay.js
       - tapOn: "${output.login_page.submitButton}"

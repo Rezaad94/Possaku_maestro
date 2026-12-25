@@ -12,6 +12,14 @@ echo "=========================================================="
 echo " Starting Possaku Android Emulator CI Execution"
 echo "=========================================================="
 
+# Fail fast: tanpa kredensial, SEMUA flow akan gagal di langkah login
+if [ ! -f "config/env.yaml" ] && { [ -z "$PHONE_NUMBER" ] || [ -z "$PIN" ]; }; then
+  echo "❌ PHONE_NUMBER / PIN kosong."
+  echo "   Tambahkan secret POSSAKU_PHONE_NUMBER dan POSSAKU_PIN di:"
+  echo "   Settings -> Secrets and variables -> Actions -> New repository secret"
+  exit 1
+fi
+
 # 0. Generate config/env.yaml from CI secrets and environment if not present
 mkdir -p config
 if [ ! -f "config/env.yaml" ]; then

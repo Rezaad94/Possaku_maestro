@@ -55,9 +55,39 @@ fi
 
 # Ensure runtime permissions are granted if app.apk was downloaded
 if [ -f "app.apk" ]; then
+  echo "Inspecting APK ABIs vs emulator ABI..."
+  EMU_ABI=$(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r\n')
+  echo "  Emulator ABI: ${EMU_ABI:-unknown}"
+  if command -v unzip >/dev/null 2>&1; then
+    APK_ABIS=$(unzip -l app.apk 2>/dev/null | awk '/lib\/[^\/]+\// {split($4,a,"/"); print a[2]}' | sort -u | tr '\n' ' ')
+    echo "  APK ABIs:     ${APK_ABIS:-none (pure Java/Kotlin)}"
+  fi
   echo "Ensuring app runtime permissions are granted..."
-  adb install -r -d -g app.apk 2>/dev/null || true
+  adb install -r -d -g app.apk || adb install -r app.apk
 fi
+
+# 2b. Pre-flight check: verify app is installed and does not crash on launch
+APP_PKG="${APP_ID:-com.cloudiex.possaku}"
+echo "Verifying $APP_PKG is installed and launches cleanly..."
+if ! adb shell pm path "$APP_PKG" >/dev/null 2>&1; then
+  echo "❌ Package $APP_PKG is not installed on the emulator."
+  exit 1
+fi
+adb logcat -c 2>/dev/null || true
+adb shell monkey -p "$APP_PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+sleep 5
+APP_PID=$(adb shell pidof "$APP_PKG" 2>/dev/null | tr -d '\r\n')
+if [ -z "$APP_PID" ]; then
+  echo "❌ $APP_PKG crashed or exited immediately after launch!"
+  echo "--- Foreground window ---"
+  adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" || true
+  echo "--- Crash logcat ---"
+  adb logcat -d -b crash 2>/dev/null || true
+  echo "--- Filtered app logcat ---"
+  adb logcat -d 2>/dev/null | grep -iE "$APP_PKG|AndroidRuntime|flutter|FATAL|SIGABRT|SIGSEGV" | tail -n 60 || true
+  exit 1
+fi
+echo "✅ $APP_PKG is running (PID: $APP_PID)"
 
 # 3. Resolve target flow (default to regression suite if empty)
 TARGET="${TARGET_FLOW:-.maestro/regression_suite.yaml}"

@@ -96,8 +96,8 @@ concurrency:
 
 jobs:
   maestro-android-test:
-    name: Run Maestro Android 11 Regression on Linux
-    runs-on: ubuntu-latest
+    name: Run Maestro Android 11 Regression on macOS (arm64)
+    runs-on: macos-latest
     timeout-minutes: 60
 
     env:
@@ -108,12 +108,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Enable KVM Hardware Acceleration
-        run: |
-          echo "Configuring /dev/kvm permissions for hardware virtualization..."
-          sudo chmod 666 /dev/kvm || true
-          ls -la /dev/kvm
 
       - name: Set up Java JDK 17
         uses: actions/setup-java@v4
@@ -128,7 +122,7 @@ jobs:
 
       - name: Install Maestro CLI
         run: |
-          echo "Installing latest Maestro CLI on Linux..."
+          echo "Installing latest Maestro CLI on macOS..."
           export MAESTRO_DIR="$HOME/.maestro"
           curl -fsSL "https://get.maestro.mobile.dev" | bash || true
 
@@ -146,6 +140,7 @@ jobs:
           chmod +x "$HOME/.maestro/bin/maestro" || true
 
           # Make available system-wide via /usr/local/bin symlink and GITHUB_PATH
+          sudo mkdir -p /usr/local/bin
           sudo ln -sf "$HOME/.maestro/bin/maestro" /usr/local/bin/maestro
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
           echo "MAESTRO_PATH=$HOME/.maestro/bin" >> $GITHUB_ENV
@@ -166,7 +161,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-30-google-apis-x86_64-1080x1920-linux
+          key: avd-30-google-apis-arm64-1080x1920-macos
 
       - name: Create AVD and Run Maestro Tests
         uses: reactivecircus/android-emulator-runner@v2
@@ -183,10 +178,10 @@ jobs:
         with:
           api-level: 30
           target: google_apis
-          arch: x86_64
+          arch: arm64-v8a
           profile: pixel
           ram-size: 4096M
-          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -camera-back none -camera-front none -gpu swiftshader_indirect
+          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -camera-back none -camera-front none -gpu auto
           disable-animations: true
           script: ./run_ci.sh
 
@@ -199,7 +194,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: maestro-playwright-report-linux
+          name: maestro-playwright-report-macos
           path: reports/*.html
           retention-days: 14
           if-no-files-found: warn

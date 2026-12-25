@@ -36,6 +36,14 @@ adb devices
 adb shell input keyevent 82 2>/dev/null || true
 adb shell wm dismiss-keyguard 2>/dev/null || true
 
+# Match local emulator display geometry (1080x1920, 420 dpi) and disable animations
+echo "Enforcing emulator display (1080x1920 @ 420dpi) and disabling animations..."
+adb shell wm size 1080x1920 2>/dev/null || true
+adb shell wm density 420 2>/dev/null || true
+adb shell settings put global window_animation_scale 0 2>/dev/null || true
+adb shell settings put global transition_animation_scale 0 2>/dev/null || true
+adb shell settings put global animator_duration_scale 0 2>/dev/null || true
+
 # 2. Install APK if URL (including Google Drive) or local path is provided
 if [ -n "$APK_URL" ]; then
   echo "Downloading and installing APK from URL: $APK_URL"

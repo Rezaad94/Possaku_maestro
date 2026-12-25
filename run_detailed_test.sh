@@ -44,6 +44,13 @@ trap ensure_online EXIT INT TERM
 # Ensure online before running any test flow
 ensure_online
 
+# Match GitHub Actions: disable Android system animations for deterministic timing
+if command -v adb >/dev/null 2>&1; then
+  adb -s "$DEVICE_TARGET" shell settings put global window_animation_scale 0 2>/dev/null || true
+  adb -s "$DEVICE_TARGET" shell settings put global transition_animation_scale 0 2>/dev/null || true
+  adb -s "$DEVICE_TARGET" shell settings put global animator_duration_scale 0 2>/dev/null || true
+fi
+
 # If output report is not specified, generate a meaningful default name inside reports/
 if [ -z "$OUTPUT_REPORT" ]; then
   if [ -d "$TARGET" ]; then

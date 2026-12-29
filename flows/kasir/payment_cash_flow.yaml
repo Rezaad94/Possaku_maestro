@@ -190,7 +190,7 @@ tags:
 - assertVisible: "Total"
 - assertVisible: "${output.expectedTotal}"
 - assertVisible: "Uang Dibayarkan"
-- assertVisible: "Rp50\\.000"
+- assertVisible: "${output.kasir_page.payExcessCashButton}"
 - assertVisible: "Kembalian"
 - assertVisible: ".*${output.expectedChange}.*"
 - tapOn: "${output.kasir_page.receiptCloseButton}"

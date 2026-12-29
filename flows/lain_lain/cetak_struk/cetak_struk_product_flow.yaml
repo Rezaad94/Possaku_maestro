@@ -13,6 +13,8 @@ tags:
     file: ../../../pages/dashboard/dashboard_page.js
 - runScript:
     file: ../../../pages/lain_lain/cetak_struk_page.js
+- runScript:
+    file: ../../../pages/helpers/catalog_utils.js
 
 # [SETUP] Ensure Logged In
 - runFlow:
@@ -36,10 +38,14 @@ tags:
     point: "${output.cetak_struk_page.cetakStrukMenuPoint}"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
 
-# [STRUK-02] Add Product form catalog
+# [STRUK-02] Add Product from catalog (dynamic — works for any account)
 - tapOn: "${output.cetak_struk_page.katalogProdukButton}"
 - assertVisible: "${output.cetak_struk_page.katalogTitle}"
-- tapOn: "${output.cetak_struk_page.katalogProductFirstCard}"
+- copyTextFrom:
+    text: ".*\\n.*\\n.*Varian.*"
+- evalScript: ${output.strukProductName = output.catalog_utils.extractProductName(maestro.copiedText)}
+- evalScript: ${output.strukProductRegex = ".*" + output.catalog_utils.escapeRegex(output.strukProductName) + ".*"}
+- tapOn: "${output.strukProductRegex}"
 - assertVisible: "${output.cetak_struk_page.variantSheetTitle}"
 - tapOn:
     point: "${output.cetak_struk_page.variantQtyPlusPoint}"
@@ -47,7 +53,7 @@ tags:
 - assertVisible: "${output.cetak_struk_page.tambahkanKeStrukButton}"
 - tapOn: "${output.cetak_struk_page.tambahkanKeStrukButton}"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
-- assertVisible: ".*beras oye.*"
+- assertVisible: "${output.strukProductRegex}"
 
 # [STRUK-03] Increase quantity product added
 - tapOn:

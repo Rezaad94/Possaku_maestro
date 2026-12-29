@@ -64,7 +64,32 @@ tags:
 - assertVisible: "${output.daftar_karyawan_page.toggleGajiText}"
 
 # [KARY-02] Search Employee
-# Search existing employee "uaua"
+# Ensure test employee "uaua" exists for any account
+- runFlow:
+    when:
+      notVisible: ".*uaua.*"
+    commands:
+      - tapOn:
+          point: "${output.daftar_karyawan_page.addEmployeeFabPoint}"
+      - tapOn:
+          point: "${output.daftar_karyawan_page.inputNamaPoint}"
+      - inputText: "uaua"
+      - back
+      - tapOn:
+          point: "${output.daftar_karyawan_page.inputPhonePoint}"
+      - inputText: "081233344455"
+      - back
+      - tapOn:
+          point: "${output.daftar_karyawan_page.saveEmployeeBtnPoint}"
+      - tapOn: "${output.daftar_karyawan_page.confirmYaText}"
+      - tapOn:
+          text: "${output.daftar_karyawan_page.backToHomeSuccessBtnText}"
+          optional: true
+      - tapOn:
+          point: "${output.daftar_karyawan_page.kembaliBtnPoint}"
+          optional: true
+
+# Search employee "uaua"
 - tapOn:
     point: "${output.daftar_karyawan_page.searchBarPoint}"
 - runScript:

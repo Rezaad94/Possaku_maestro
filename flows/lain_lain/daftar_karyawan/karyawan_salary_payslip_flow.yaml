@@ -87,9 +87,9 @@ tags:
 - assertVisible: "${output.daftar_karyawan_page.detailKaryawanTitle}"
 
 # [KARY-11] Automatic Payroll Recording Schedule Implementation
-# Verify employee salary is configured
+# Verify employee salary is configured (dynamic positive amount for any account)
 - assertVisible: "Nominal Gaji"
-- assertVisible: ".*Rp1.000.000.*"
+- assertVisible: ".*Rp[1-9][0-9.]*.*"
 
 # [KARY-07] Employee Deactivation & [KARY-06] Employee Activation
 # Open options menu

@@ -12,6 +12,8 @@ tags:
     file: ../../pages/dashboard/dashboard_page.js
 - runScript:
     file: ../../pages/atur_produk/atur_produk_page.js
+- runScript:
+    file: ../../pages/helpers/catalog_utils.js
 
 # [SETUP] Ensure Logged In
 - runFlow:
@@ -32,11 +34,15 @@ tags:
     optional: true
 - assertVisible: "${output.atur_produk_page.headerTitle}"
 
-# [PROD-19] View & Edit Product detail
-- tapOn: "FK\\nfor kids.*"
+# [PROD-19] View & Edit Product detail (dynamic — works for any account)
+- copyTextFrom:
+    text: ".*\\n.*\\n.*Varian.*"
+- evalScript: ${output.pickedProductName = output.catalog_utils.extractProductName(maestro.copiedText)}
+- evalScript: ${output.pickedProductRegex = ".*" + output.catalog_utils.escapeRegex(output.pickedProductName) + ".*"}
+- tapOn: "${output.pickedProductRegex}"
 - assertVisible: "${output.atur_produk_page.detailHeaderTitle}"
 - assertVisible: "${output.atur_produk_page.statusProdukLabel}"
-- assertVisible: "for kids"
+- assertVisible: "${output.pickedProductRegex}"
 - assertVisible: "${output.atur_produk_page.updateProductButton}"
 
 # [PROD-20] View product history

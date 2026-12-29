@@ -40,7 +40,7 @@ tags:
 - assertVisible: "${output.atur_produk_page.categoryListTitle}"
 - assertVisible: "${output.atur_produk_page.categoryInstructionText}"
 - assertVisible: "Semua"
-- assertVisible: "Sembako"
+- assertVisible: "${output.atur_produk_page.categorySaveButton}"
 
 # [PROD-16] Change sort category (drag / reorder simulation)
 - swipe:

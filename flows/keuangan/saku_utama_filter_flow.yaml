@@ -12,6 +12,8 @@ tags:
     file: ../../pages/dashboard/dashboard_page.js
 - runScript:
     file: ../../pages/keuangan/keuangan_page.js
+- runScript:
+    file: ../../pages/helpers/date_utils.js
 
 # [SETUP] Ensure Logged In
 - runFlow:
@@ -35,35 +37,38 @@ tags:
     point: "${output.keuangan_page.periodFilterButtonPoint}"
 - assertVisible: "${output.keuangan_page.periodFilterTitle}"
 - swipe:
-    start: "85%,25%"
-    end: "15%,25%"
+    start: "85%,13%"
+    end: "15%,13%"
+- swipe:
+    start: "85%,13%"
+    end: "15%,13%"
 - tapOn: "${output.keuangan_page.filterTahunIni}"
 - tapOn: "${output.keuangan_page.applyFilterButton}"
 - assertVisible: "${output.keuangan_page.rekapTitle}"
-- assertVisible: ".*2026.*"
+- assertVisible: ".*${output.date_utils.currentYear}.*"
 
 # [KEU-04] Filter Tahun lalu (pro)
 - tapOn:
     point: "${output.keuangan_page.periodFilterButtonPoint}"
 - assertVisible: "${output.keuangan_page.periodFilterTitle}"
 - swipe:
-    start: "85%,25%"
-    end: "15%,25%"
+    start: "85%,13%"
+    end: "15%,13%"
 - swipe:
-    start: "85%,25%"
-    end: "15%,25%"
+    start: "85%,13%"
+    end: "15%,13%"
 - tapOn: "${output.keuangan_page.filterTahunLalu}"
 - tapOn: "${output.keuangan_page.applyFilterButton}"
 - assertVisible: "${output.keuangan_page.rekapTitle}"
-- assertVisible: ".*2025.*"
+- assertVisible: ".*${output.date_utils.previousYear}.*"
 
 # [KEU-05] Filter bulan lalu (pro)
 - tapOn:
     point: "${output.keuangan_page.periodFilterButtonPoint}"
 - assertVisible: "${output.keuangan_page.periodFilterTitle}"
 - swipe:
-    start: "85%,25%"
-    end: "15%,25%"
+    start: "85%,13%"
+    end: "15%,13%"
 - tapOn: "${output.keuangan_page.filterBulanLalu}"
 - tapOn: "${output.keuangan_page.applyFilterButton}"
 - assertVisible: "${output.keuangan_page.rekapTitle}"
@@ -73,23 +78,23 @@ tags:
     point: "${output.keuangan_page.periodFilterButtonPoint}"
 - assertVisible: "${output.keuangan_page.periodFilterTitle}"
 - swipe:
-    start: "85%,25%"
-    end: "15%,25%"
+    start: "85%,13%"
+    end: "15%,13%"
 - tapOn: "${output.keuangan_page.filterBulanIni}"
 - tapOn: "${output.keuangan_page.applyFilterButton}"
 - assertVisible: "${output.keuangan_page.rekapTitle}"
-- assertVisible: ".*Nov 2026.*"
+- assertVisible: ".*${output.date_utils.currentMonthYearShort}.*"
 
 # [KEU-07] Filter custom
 - tapOn:
     point: "${output.keuangan_page.periodFilterButtonPoint}"
 - assertVisible: "${output.keuangan_page.periodFilterTitle}"
 - swipe:
-    start: "15%,25%"
-    end: "85%,25%"
+    start: "15%,13%"
+    end: "85%,13%"
 - swipe:
-    start: "15%,25%"
-    end: "85%,25%"
+    start: "15%,13%"
+    end: "85%,13%"
 - tapOn: "${output.keuangan_page.filterKustom}"
 - tapOn:
     point: "328,1117"

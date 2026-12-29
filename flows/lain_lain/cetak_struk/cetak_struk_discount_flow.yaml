@@ -13,6 +13,8 @@ tags:
     file: ../../../pages/dashboard/dashboard_page.js
 - runScript:
     file: ../../../pages/lain_lain/cetak_struk_page.js
+- runScript:
+    file: ../../../pages/helpers/catalog_utils.js
 
 # [SETUP] Ensure Logged In
 - runFlow:
@@ -45,6 +47,13 @@ tags:
 - tapOn: "${output.cetak_struk_page.tambahkanKeStrukButton}"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
 
+# Capture base total before nominal discount
+- copyTextFrom:
+    text: "Rp[0-9.]+"
+    rightOf: "${output.cetak_struk_page.totalLabel}"
+- evalScript: ${output.strukBaseTotal = output.catalog_utils.parseRp(maestro.copiedText)}
+- evalScript: ${output.strukExpectedAfterNominal = output.catalog_utils.formatRpRegex(output.strukBaseTotal - 5000)}
+
 # [STRUK-07] Add item discount nominal
 - swipe:
     start: "83%,18%"
@@ -61,7 +70,7 @@ tags:
 - pressKey: "enter"
 - tapOn: "Terapkan"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
-- assertVisible: ".*Rp15.000.*"
+- assertVisible: "${output.strukExpectedAfterNominal}"
 
 # [STRUK-09] Edit added product (Quantity In-Cart)
 - tapOn:

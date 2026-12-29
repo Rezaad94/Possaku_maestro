@@ -40,15 +40,18 @@ tags:
 # [KEU-08] List transaction in rekap transaksi
 - assertVisible: "${output.keuangan_page.rekapRiwayatTransaksiTitle}"
 - assertVisible: ".*INV.*"
+- copyTextFrom:
+    text: "INV[A-Z0-9]+"
+- evalScript: ${output.firstInvoiceId = maestro.copiedText}
 
-# [KEU-09] Search transaction in rekap transaksi
+# [KEU-09] Search transaction in rekap transaksi (dynamic invoice ID)
 - tapOn: "${output.keuangan_page.rekapSearchInputHint}"
-- inputText: "beras oye"
+- inputText: "${output.firstInvoiceId}"
 - pressKey: "enter"
-- assertVisible: ".*beras oye.*"
+- assertVisible: ".*${output.firstInvoiceId}.*"
 - tapOn:
     point: "${output.keuangan_page.rekapSearchInputPoint}"
-- eraseText: 15
+- eraseText: 20
 - pressKey: "enter"
 
 # [KEU-10] Download in rekap transaksi

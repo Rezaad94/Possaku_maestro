@@ -34,10 +34,13 @@ tags:
 - assertVisible: "${output.keuangan_page.totalProdukTerjualLabel}"
 - assertVisible: "${output.keuangan_page.totalLabaLabel}"
 
-# [KEU-22] List total Per product in Laporan Penjualan per produk
-- assertVisible: ".*beras oye.*"
+# [KEU-22] List total Per product in Laporan Penjualan per produk (dynamic)
 - assertVisible: ".*Jumlah Terjual.*"
 - assertVisible: ".*Total Laba.*"
+- copyTextFrom:
+    text: ".+"
+    above: ".*Jumlah Terjual.*"
+- evalScript: ${output.topSoldProduct = maestro.copiedText.trim()}
 
 # [KEU-23] Download in Laporan Penjualan per produk
 - tapOn:
@@ -48,11 +51,11 @@ tags:
 
 # [KEU-26] View detail Laporan penjualan per produk
 - tapOn:
-    text: ".*beras oye.*"
+    text: ".*${output.topSoldProduct}.*"
     optional: true
 
 # [KEU-28] List transaction in Laporan Penjualan per produk detail
-- assertVisible: ".*beras oye.*"
+- assertVisible: ".*${output.topSoldProduct}.*"
 - assertVisible: ".*Jumlah Terjual.*"
 
 # [KEU-27] Search transaction in Laporan penjualan per produk detail

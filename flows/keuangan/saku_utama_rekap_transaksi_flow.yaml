@@ -41,8 +41,8 @@ tags:
 - assertVisible: "${output.keuangan_page.rekapRiwayatTransaksiTitle}"
 - assertVisible: ".*INV.*"
 - copyTextFrom:
-    text: "INV[A-Z0-9]+"
-- evalScript: ${output.firstInvoiceId = maestro.copiedText}
+    text: ".*INV[A-Z0-9]+.*"
+- evalScript: ${output.firstInvoiceId = (maestro.copiedText.match(/INV[A-Z0-9]+/) || [""])[0]}
 
 # [KEU-09] Search transaction in rekap transaksi (dynamic invoice ID)
 - tapOn: "${output.keuangan_page.rekapSearchInputHint}"

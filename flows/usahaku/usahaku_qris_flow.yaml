@@ -76,8 +76,8 @@ tags:
     optional: true
 
 # Return to Atur QRIS screen
-- tapOn: "Kembali"
+- back
 
 # Return to Usahaku overview
-- tapOn: "Kembali"
+- back
 - assertVisible: "${output.usahaku_page.usahakuHeader}"

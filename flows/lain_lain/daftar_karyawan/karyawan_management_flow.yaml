@@ -120,24 +120,13 @@ tags:
     point: "${output.daftar_karyawan_page.addEmployeeFabPoint}"
 - assertVisible: "${output.daftar_karyawan_page.buatKaryawanTitle}"
 
-# Fill employee details
-- tapOn:
-    point: "${output.daftar_karyawan_page.inputNamaPoint}"
-- runScript:
-    file: ../../../pages/delay.js
+# Fill employee details (semantic placeholder selectors)
+- tapOn: "Nama karyawan"
 - inputText: "${output.employeeName}"
-# Dismiss keyboard to restore layout before tapping phone field
 - back
-- runScript:
-    file: ../../../pages/delay.js
-- tapOn:
-    point: "${output.daftar_karyawan_page.inputPhonePoint}"
-- runScript:
-    file: ../../../pages/delay.js
+- tapOn: "+62xxxxxxxxxx"
 - inputText: "${output.employeePhone}"
 - back
-- runScript:
-    file: ../../../pages/delay.js
 
 # Save and confirm
 - tapOn: "Simpan"

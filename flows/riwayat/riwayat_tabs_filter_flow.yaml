@@ -40,10 +40,13 @@ tags:
 - tapOn: "${output.riwayat_page.tabPenjualan}"
 - assertVisible: "${output.riwayat_page.tabPenjualan}"
 
-# Swipe Horizontal Tabs to reveal remaining categories
+# Swipe Horizontal Tabs safely (avoid Android edge back gesture)
 - swipe:
-    start: "65%,18%"
-    end: "10%,18%"
+    start: "75%,18%"
+    end: "20%,18%"
+- swipe:
+    start: "75%,18%"
+    end: "20%,18%"
 
 # [RIWAYAT-04] View Pengeluaran Tab (if visible in current scroll)
 - tapOn:

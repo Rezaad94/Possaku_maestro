@@ -24,12 +24,12 @@ output.cetak_struk_page = {
   previewButton: "Preview",
   previewPoint: "540, 1667",
 
-  // Item Card & In-List Quantity Controls
+  // Item Card & In-List Quantity Controls (shifted down by new Diskon badge)
   itemCardSwipeStart: "900, 354",
   itemCardSwipeEnd: "200, 354",
-  itemPlusPoint: "953, 354",
-  itemMinusPoint: "744, 354",
-  itemQtyInputPoint: "849, 354",
+  itemPlusPoint: "953, 406",
+  itemMinusPoint: "744, 406",
+  itemQtyInputPoint: "849, 406",
   itemEditPencilPoint: "808, 354",
   itemDeleteTrashPoint: "954, 354",
 

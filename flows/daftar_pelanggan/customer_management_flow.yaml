@@ -58,8 +58,10 @@ tags:
 - pressKey: "enter"
 - assertVisible: ".*Budi Santoso Auto.*"
 
-# [CUST-04] Edit customer
-- tapOn: ".*Budi Santoso Auto.*"
+# [CUST-04] Edit customer (tap row below filter switch, not search input)
+- tapOn:
+    text: ".*Budi Santoso Auto.*"
+    below: "${output.daftar_pelanggan_page.toggleDebtLabel}"
 - assertVisible: "${output.daftar_pelanggan_page.detailTitle}"
 - tapOn: "${output.daftar_pelanggan_page.updateButton}"
 - assertVisible: "${output.daftar_pelanggan_page.formTitleUpdate}"

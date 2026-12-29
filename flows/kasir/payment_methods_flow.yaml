@@ -80,8 +80,12 @@ tags:
 - swipe:
     start: "50%,80%"
     end: "50%,20%"
+- scrollUntilVisible:
+    element:
+      text: "Rp5.000"
+    direction: DOWN
 - tapOn: "Rp5.000"
-- tapOn: "Selanjutnya"
+- tapOn: "Lanjut"
 - extendedWaitUntil:
     visible: "Ya"
     timeout: 5000

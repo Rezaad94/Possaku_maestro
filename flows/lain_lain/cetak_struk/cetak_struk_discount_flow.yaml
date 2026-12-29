@@ -53,12 +53,8 @@ tags:
 - evalScript: ${output.strukBaseTotal = output.catalog_utils.parseRp(maestro.copiedText)}
 - evalScript: ${output.strukExpectedAfterNominal = output.catalog_utils.formatRpRegex(output.strukBaseTotal - 5000)}
 
-# [STRUK-07] Add item discount nominal
-- swipe:
-    start: "83%,18%"
-    end: "18%,18%"
-- tapOn:
-    point: "${output.cetak_struk_page.itemEditPencilPoint}"
+# [STRUK-07] Add item discount nominal (via new Diskon pill on card)
+- tapOn: "Diskon"
 - assertVisible: "${output.cetak_struk_page.editProdukTitle}"
 - tapOn: "${output.cetak_struk_page.diskonNominalChip}"
 - tapOn:
@@ -80,11 +76,7 @@ tags:
 - assertVisible: "1"
 
 # [STRUK-08] Add item discount percent & [STRUK-10] Edit added discount
-- swipe:
-    start: "83%,18%"
-    end: "18%,18%"
-- tapOn:
-    point: "${output.cetak_struk_page.itemEditPencilPoint}"
+- tapOn: "Diskon"
 - assertVisible: "${output.cetak_struk_page.editProdukTitle}"
 - tapOn: "${output.cetak_struk_page.diskonPersenChip}"
 - tapOn:

@@ -96,10 +96,8 @@ tags:
     start: "15%,13%"
     end: "85%,13%"
 - tapOn: "${output.keuangan_page.filterKustom}"
-- tapOn:
-    point: "328,1117"
-- tapOn:
-    point: "611,1227"
+- tapOn: "^23,.*"
+- tapOn: "^24,.*"
 - tapOn: "${output.keuangan_page.applyFilterButton}"
 - assertVisible: "${output.keuangan_page.rekapTitle}"
 

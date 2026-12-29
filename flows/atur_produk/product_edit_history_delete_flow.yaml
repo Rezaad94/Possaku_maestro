@@ -54,7 +54,7 @@ tags:
 - assertVisible: "${output.atur_produk_page.historyHeaderTitle}"
 - assertVisible: "${output.atur_produk_page.historyDimasukkanEtalase}"
 - assertVisible: "${output.atur_produk_page.historyUpdateTerakhir}"
-- tapOn: "${output.atur_produk_page.backButton}"
+- back
 - assertVisible: "${output.atur_produk_page.detailHeaderTitle}"
 
 # [PROD-21] Delete product confirmation flow (cancel on Tidak)
@@ -79,6 +79,6 @@ tags:
 - assertVisible: "${output.atur_produk_page.headerTitle}"
 
 # [PROD-23] Return to Dashboard from Atur Produk
-- tapOn: "${output.atur_produk_page.backButton}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

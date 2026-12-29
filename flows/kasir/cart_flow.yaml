@@ -41,15 +41,19 @@ tags:
       - tapOn: "${output.kasir_page.pajakSaveButton}"
       - runFlow:
           when:
-            visible: ".*berhasil diperbarui.*"
+            visible: ".*berhasil diperbarui.*|Konfirmasi.*"
           commands:
             - tapOn:
-                point: "500,450"
+                text: "Tutup"
+                optional: true
+            - tapOn:
+                point: "50%,25%"
+                optional: true
       - runFlow:
           when:
             visible: "Atur Pajak"
           commands:
-            - tapOn: "Kembali"
+            - back
 - tapOn: "${output.kasir_page.homeTabButton}"
 - tapOn: "${output.kasir_page.kasirMenuButton}"
 - tapOn:
@@ -86,15 +90,19 @@ tags:
       - tapOn: "${output.kasir_page.pajakSaveButton}"
       - runFlow:
           when:
-            visible: ".*berhasil diperbarui.*"
+            visible: ".*berhasil diperbarui.*|Konfirmasi.*"
           commands:
             - tapOn:
-                point: "500,450"
+                text: "Tutup"
+                optional: true
+            - tapOn:
+                point: "50%,25%"
+                optional: true
       - runFlow:
           when:
             visible: "Atur Pajak"
           commands:
-            - tapOn: "Kembali"
+            - back
 - tapOn: "${output.kasir_page.homeTabButton}"
 - tapOn: "${output.kasir_page.kasirMenuButton}"
 - tapOn: "${output.kasir_page.cartButtonRegex}"

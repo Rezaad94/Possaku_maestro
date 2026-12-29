@@ -28,8 +28,7 @@ tags:
     optional: true
 
 # [CUST-01] Open Daftar Pelanggan and complete FTUI coachmarks
-- tapOn:
-    point: "876, 1030"
+- tapOn: "Daftar\nPelanggan.*"
 - tapOn:
     text: "${output.daftar_pelanggan_page.coachmarkSkipButton}"
     optional: true

@@ -33,7 +33,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -97,6 +97,5 @@ tags:
 - assertVisible: "${output.toko_online_page.qrCodeImageText}"
 - assertVisible: "${output.toko_online_page.printToPdfBtnText}"
 # Return to Toko Online
-- tapOn:
-    point: "${output.toko_online_page.kembaliBtnPoint}"
+- tapOn: "Kembali"
 - assertVisible: "${output.toko_online_page.tokoOnlineTitle}"

@@ -31,8 +31,7 @@ tags:
     optional: true
 
 # [SETUP] Open Cetak Struk
-- tapOn:
-    point: "${output.cetak_struk_page.lainLainMenuPoint}"
+- tapOn: "Lain-Lain"
 - assertVisible: "${output.cetak_struk_page.cetakStrukMenuButton}"
 - tapOn:
     point: "${output.cetak_struk_page.cetakStrukMenuPoint}"
@@ -93,6 +92,5 @@ tags:
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
 
 # Return to Dashboard
-- tapOn:
-    point: "${output.cetak_struk_page.backButtonPoint}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

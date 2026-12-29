@@ -36,7 +36,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -143,7 +143,7 @@ tags:
     text: "Ya"
     optional: true
 - tapOn:
-    point: "${output.multi_usaha_page.confirmYaPoint}"
+    text: "Ya"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -160,12 +160,12 @@ tags:
 
 # Return to Beranda if still on Daftar Toko Cabang / Lain-Lain
 - tapOn:
-    point: "${output.multi_usaha_page.kembaliBtnPoint}"
+    text: "Kembali"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
 - tapOn:
-    point: "${output.multi_usaha_page.kembaliBtnPoint}"
+    text: "Kembali"
     optional: true
 - runScript:
     file: ../../../pages/delay.js

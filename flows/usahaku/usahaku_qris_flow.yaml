@@ -76,10 +76,8 @@ tags:
     optional: true
 
 # Return to Atur QRIS screen
-- tapOn:
-    point: "${output.usahaku_page.kembaliBtnPoint}"
+- tapOn: "Kembali"
 
 # Return to Usahaku overview
-- tapOn:
-    point: "${output.usahaku_page.kembaliBtnPoint}"
+- tapOn: "Kembali"
 - assertVisible: "${output.usahaku_page.usahakuHeader}"

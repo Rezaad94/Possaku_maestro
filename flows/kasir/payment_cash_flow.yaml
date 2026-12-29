@@ -197,8 +197,7 @@ tags:
 - assertVisible: "Kasir"
 
 # [KASIR-35b] Verify Nota with Pelanggan, Diskon, PPN, Payment Method, and Total
-- tapOn:
-    point: "${output.kasir_page.kasirBackButtonPoint}"
+- tapOn: "Kembali"
 - assertVisible: ".*Selamat datang.*"
 - tapOn: "${output.kasir_page.usahakuTabButton}"
 - runFlow:

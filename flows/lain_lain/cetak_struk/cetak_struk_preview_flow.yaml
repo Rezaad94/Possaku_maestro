@@ -29,8 +29,7 @@ tags:
     optional: true
 
 # [SETUP] Open Cetak Struk and add product
-- tapOn:
-    point: "${output.cetak_struk_page.lainLainMenuPoint}"
+- tapOn: "Lain-Lain"
 - tapOn:
     point: "${output.cetak_struk_page.cetakStrukMenuPoint}"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
@@ -86,6 +85,5 @@ tags:
 # [STRUK-18] New Transaction
 - tapOn:
     point: "${output.cetak_struk_page.transaksiBaruSuccessPoint}"
-- tapOn:
-    point: "${output.cetak_struk_page.backButtonPoint}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

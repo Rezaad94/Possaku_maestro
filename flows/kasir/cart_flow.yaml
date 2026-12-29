@@ -72,8 +72,7 @@ tags:
 # [KASIR-27] Verify total if tax inactive
 - tapOn: "Kembali"
 - assertVisible: "Kasir"
-- tapOn:
-    point: "${output.kasir_page.kasirBackButtonPoint}"
+- tapOn: "Kembali"
 - assertVisible: ".*Selamat datang.*"
 - tapOn: "${output.kasir_page.usahakuTabButton}"
 - runFlow:

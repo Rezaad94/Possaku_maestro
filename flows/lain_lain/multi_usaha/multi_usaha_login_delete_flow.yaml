@@ -89,7 +89,7 @@ tags:
     text: "${output.dashboard_page.lainLainMenuButton}"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -126,7 +126,7 @@ tags:
 
 # Return to Home via Kembali
 - tapOn:
-    point: "${output.multi_usaha_page.kembaliBtnPoint}"
+    text: "Kembali"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -149,7 +149,7 @@ tags:
 
 # Return to Home from Kasir
 - tapOn:
-    point: "${output.multi_usaha_page.kembaliBtnPoint}"
+    text: "Kembali"
     optional: true
 - runScript:
     file: ../../../pages/delay.js

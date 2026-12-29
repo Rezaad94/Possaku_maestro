@@ -53,6 +53,5 @@ tags:
 - assertVisible: "${output.daftar_pesanan_page.headerTitle}"
 
 # Return to Dashboard
-- tapOn:
-    point: "${output.daftar_pesanan_page.backButtonPoint}"
+- tapOn: "Kembali"
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

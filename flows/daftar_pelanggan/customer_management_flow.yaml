@@ -23,8 +23,7 @@ tags:
       expected2: ""
 
 # [SETUP] Open Daftar Pelanggan
-- tapOn:
-    point: "876, 1030"
+- tapOn: "Daftar\nPelanggan.*"
 - tapOn:
     text: "${output.daftar_pelanggan_page.coachmarkSkipButton}"
     optional: true

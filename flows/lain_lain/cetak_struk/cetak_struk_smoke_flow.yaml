@@ -29,8 +29,7 @@ tags:
     optional: true
 
 # [SETUP] Open Lain-Lain modal
-- tapOn:
-    point: "${output.cetak_struk_page.lainLainMenuPoint}"
+- tapOn: "Lain-Lain"
 - assertVisible: "${output.cetak_struk_page.cetakStrukMenuButton}"
 
 # [STRUK-01] Open Cetak Struk and verify initial empty state layout
@@ -44,6 +43,5 @@ tags:
 - assertVisible: "${output.cetak_struk_page.previewButton}"
 
 # Return to Dashboard
-- tapOn:
-    point: "${output.cetak_struk_page.backButtonPoint}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

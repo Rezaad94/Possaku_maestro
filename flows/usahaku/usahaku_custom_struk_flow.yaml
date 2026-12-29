@@ -59,6 +59,5 @@ tags:
 - tapOn: "${output.usahaku_page.simpanBtn}"
 
 # Return to Usahaku overview
-- tapOn:
-    point: "${output.usahaku_page.kembaliBtnPoint}"
+- tapOn: "Kembali"
 - assertVisible: "${output.usahaku_page.usahakuHeader}"

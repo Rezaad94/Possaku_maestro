@@ -58,7 +58,7 @@ tags:
 
 # Return to Home
 - tapOn:
-    point: "73, 136"
+    text: "Kembali"
     optional: true
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
@@ -66,8 +66,7 @@ tags:
 - tapOn:
     point: "135, 1490"
 - assertVisible: ".*Saku Utama.*|.*Keuangan.*|.*Laporan.*"
-- tapOn:
-    point: "73, 136"
+- tapOn: "Kembali"
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # Navigate to Lain-Lain
@@ -75,7 +74,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -104,8 +103,7 @@ tags:
     file: ../../../pages/delay.js
 
 - assertVisible: ".*Toko Online.*|.*Pengaturan Toko.*"
-- tapOn:
-    point: "73, 136"
+- tapOn: "Kembali"
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # Open Lain-Lain for Daftar Karyawan
@@ -113,7 +111,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -134,8 +132,7 @@ tags:
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-09] Daftar Pelanggan for Branch Store (from Home Operasional Grid)
-- tapOn:
-    point: "876, 1030"
+- tapOn: "Daftar\nPelanggan.*"
 - runScript:
     file: ../../../pages/delay.js
 - tapOn:
@@ -161,7 +158,7 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 - tapOn:
-    point: "73, 136"
+    text: "Kembali"
     optional: true
 - runScript:
     file: ../../../pages/delay.js

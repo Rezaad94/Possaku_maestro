@@ -33,7 +33,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js

@@ -31,8 +31,7 @@ tags:
     optional: true
 
 # [SETUP] Open Cetak Struk and add product from catalog
-- tapOn:
-    point: "${output.cetak_struk_page.lainLainMenuPoint}"
+- tapOn: "Lain-Lain"
 - tapOn:
     point: "${output.cetak_struk_page.cetakStrukMenuPoint}"
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
@@ -105,11 +104,9 @@ tags:
     start: "50%,70%"
     end: "50%,20%"
 - assertVisible: "Total Diskon"
-- tapOn:
-    point: "${output.cetak_struk_page.backButtonPoint}"
+- back
 - assertVisible: "${output.cetak_struk_page.headerTitle}"
 
 # Return to Dashboard
-- tapOn:
-    point: "${output.cetak_struk_page.backButtonPoint}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

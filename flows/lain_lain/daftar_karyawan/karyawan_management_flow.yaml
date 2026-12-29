@@ -35,7 +35,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -79,14 +79,13 @@ tags:
           point: "${output.daftar_karyawan_page.inputPhonePoint}"
       - inputText: "081233344455"
       - back
-      - tapOn:
-          point: "${output.daftar_karyawan_page.saveEmployeeBtnPoint}"
+      - tapOn: "Simpan"
       - tapOn: "${output.daftar_karyawan_page.confirmYaText}"
       - tapOn:
           text: "${output.daftar_karyawan_page.backToHomeSuccessBtnText}"
           optional: true
       - tapOn:
-          point: "${output.daftar_karyawan_page.kembaliBtnPoint}"
+          text: "Kembali"
           optional: true
 
 # Search employee "uaua"
@@ -157,7 +156,7 @@ tags:
     text: "Lain-Lain"
     optional: true
 - tapOn:
-    point: "876, 1490"
+    text: "Lain-Lain"
     optional: true
 - runScript:
     file: ../../../pages/delay.js
@@ -203,8 +202,7 @@ tags:
 - assertVisible: "Masukkan PIN baru Anda"
 - assertVisible: "Ketik ulang pin baru"
 # Return to Detail Karyawan
-- tapOn:
-    point: "${output.daftar_karyawan_page.kembaliBtnPoint}"
+- tapOn: "Kembali"
 - assertVisible: "${output.daftar_karyawan_page.detailKaryawanTitle}"
 
 # [KARY-12] Delete Employee

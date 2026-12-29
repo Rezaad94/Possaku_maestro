@@ -62,8 +62,7 @@ tags:
     point: "500, 450"
 
 # Return to Usahaku screen
-- tapOn:
-    point: "73, 136"
+- tapOn: "Kembali"
 
 # Verify tax updated on Usahaku Screen
 - assertVisible: "${output.usahaku_page.pajakCard}"
@@ -87,6 +86,5 @@ tags:
     point: "500, 450"
 
 # Return to Usahaku overview
-- tapOn:
-    point: "73, 136"
+- tapOn: "Kembali"
 - assertVisible: "${output.usahaku_page.usahakuHeader}"

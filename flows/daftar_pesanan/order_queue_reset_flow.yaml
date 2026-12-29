@@ -55,4 +55,4 @@ tags:
 # Return to Dashboard
 - tapOn:
     point: "${output.daftar_pesanan_page.backButtonPoint}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

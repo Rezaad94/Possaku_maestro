@@ -107,16 +107,12 @@ tags:
 
 # [PROD-13] Offline mode
 - toggleAirplaneMode
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.atur_produk_page.headerTitle}"
 - assertVisible: "BO\\nberas oye.*"
 - toggleAirplaneMode
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.atur_produk_page.headerTitle}"
 
 # [PROD-14] Return to Dashboard from Atur Produk
 - tapOn: "${output.atur_produk_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

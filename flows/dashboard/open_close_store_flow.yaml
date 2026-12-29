@@ -30,8 +30,6 @@ tags:
     optional: true
 - runScript:
     file: ../../pages/delay.js
-- runScript:
-    file: ../../pages/delay.js
 
 # [SETUP] Pre-requisite conditional check: If the store is currently Closed ("Tutup"), toggle it to Open ("Buka") first
 - runFlow:
@@ -50,8 +48,6 @@ tags:
 
 # [DASH-08] Verify that when Open (Buka), Kasir can be used
 - tapOn: "${output.kasir_page.kasirMenuButton}"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.kasir_page.categorySemua}"
 - assertVisible: "${output.kasir_page.scanBarcodeButton}"
 - back
@@ -71,15 +67,11 @@ tags:
 
 # [DASH-10] Verify Store Status on Home Dashboard is Tutup
 - tapOn: "Home\nTab 1.*"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.dashboard_page.storeStatusLabelTutup}"
 - assertVisible: "${output.dashboard_page.jamOperasionalBukaInfo}"
 
 # [DASH-11] Verify that when Closed (Tutup), tapping Kasir shows warning dialog
 - tapOn: "${output.kasir_page.kasirMenuButton}"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "Konfirmasi.*"
 - assertVisible: "${output.dashboard_page.storeStatusLabelBuka}"
 - assertVisible: "${output.usahaku_page.confirmNoButton}"
@@ -100,15 +92,11 @@ tags:
 
 # [DASH-13] Verify Store Status on Home Dashboard is Buka again
 - tapOn: "Home\nTab 1.*"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.dashboard_page.storeStatusLabelBuka}"
 - assertVisible: "${output.dashboard_page.jamOperasionalTutupInfo}"
 
 # [DASH-14] Verify that when Open (Buka) again, Kasir can be used
 - tapOn: "${output.kasir_page.kasirMenuButton}"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.kasir_page.categorySemua}"
 - back
 - runScript:

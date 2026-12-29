@@ -64,8 +64,6 @@ tags:
 # [TOKO-05] Change Phone number (Nomor WA)
 - tapOn:
     point: "${output.toko_online_page.updateSettingsBtnPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.toko_online_page.editTitle}"
 
 # Tap phone number input, clear and input valid WhatsApp number

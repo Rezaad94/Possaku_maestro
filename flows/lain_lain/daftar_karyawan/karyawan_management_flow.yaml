@@ -70,16 +70,12 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 - inputText: "uaua"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*uaua.*"
 
 # Search non-existent keyword "zzzz"
 - eraseText: 10
 - inputText: "zzzz"
 - back
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*tidak.*ditemukan.*"
 - assertVisible: "Tambahkan Karyawan"
 
@@ -88,22 +84,16 @@ tags:
     point: "${output.daftar_karyawan_page.searchBarPoint}"
 - eraseText: 10
 - back
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*uaua.*"
 
 # [KARY-03] View Employee Salary
 - tapOn:
     point: "${output.daftar_karyawan_page.toggleGajiPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Gaji Bulanan.*"
 
 # [KARY-04] Add Employee
 - tapOn:
     point: "${output.daftar_karyawan_page.addEmployeeFabPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.buatKaryawanTitle}"
 
 # Fill employee details
@@ -127,12 +117,8 @@ tags:
 
 # Save and confirm
 - tapOn: "Simpan"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Apakah semua informasi sudah benar.*"
 - tapOn: "Ya"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.successTitleRegex}"
 
 # Return to Beranda
@@ -152,14 +138,10 @@ tags:
     file: ../../../pages/delay.js
 - tapOn:
     point: "858, 1206"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*${output.employeeName}.*"
 
 # [KARY-05] Edit Employee
 - tapOn: ".*${output.employeeName}.*"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.detailKaryawanTitle}"
 
 # Tap Update on Informasi Personal
@@ -169,8 +151,6 @@ tags:
 - tapOn:
     point: "892, 383"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "Update Info Karyawan"
 
 # Edit name
@@ -187,27 +167,19 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 - tapOn: "Ya"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*${output.employeeNameEdit}.*"
 
 # [KARY-08] Change PIN
 - tapOn:
     point: "${output.daftar_karyawan_page.topRightMenuPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.lanjutanModalTitle}"
 - tapOn: "Ubah Pin"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.ubahPinTitle}"
 - assertVisible: "Masukkan PIN baru Anda"
 - assertVisible: "Ketik ulang pin baru"
 # Return to Detail Karyawan
 - tapOn:
     point: "${output.daftar_karyawan_page.kembaliBtnPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.detailKaryawanTitle}"
 
 # [KARY-12] Delete Employee

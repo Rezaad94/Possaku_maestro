@@ -106,8 +106,6 @@ tags:
 - assertVisible: "Rp[0-9.]+"
 - tapOn: "Kembali"
 - toggleAirplaneMode
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "Kasir"
 
 # [KASIR-39] Sorting based on alphabet ascending

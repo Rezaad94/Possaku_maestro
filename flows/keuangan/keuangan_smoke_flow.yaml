@@ -39,4 +39,4 @@ tags:
     text: "${output.keuangan_page.backButton}"
     optional: true
 - back
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

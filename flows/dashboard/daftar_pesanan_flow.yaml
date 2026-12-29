@@ -37,5 +37,5 @@ tags:
 
 # [DASH-07] Return to Dashboard from Daftar Pesanan
 - back
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

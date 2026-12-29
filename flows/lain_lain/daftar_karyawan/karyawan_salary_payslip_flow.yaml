@@ -84,8 +84,6 @@ tags:
 
 # Select configured employee "uaua"
 - tapOn: ".*uaua.*"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.detailKaryawanTitle}"
 
 # [KARY-11] Automatic Payroll Recording Schedule Implementation
@@ -97,8 +95,6 @@ tags:
 # Open options menu
 - tapOn:
     point: "${output.daftar_karyawan_page.topRightMenuPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.lanjutanModalTitle}"
 
 # Toggle Deactivate
@@ -107,23 +103,17 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 - tapOn: "Ya"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Non Aktif.*"
 
 # Re-activate employee
 - tapOn:
     point: "${output.daftar_karyawan_page.topRightMenuPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.lanjutanModalTitle}"
 - tapOn:
     text: "${output.daftar_karyawan_page.menuAktifkanText}"
 - runScript:
     file: ../../../pages/delay.js
 - tapOn: "Ya"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Aktif.*"
 
 # [KARY-09] Upload Payslip from Camera
@@ -134,15 +124,11 @@ tags:
     file: ../../../pages/delay.js
 - tapOn:
     text: "${output.daftar_karyawan_page.menuUploadSlipText}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.uploadBuktiTitle}"
 
 # Open image picker modal
 - tapOn:
     point: "${output.daftar_karyawan_page.uploadFotoBtnPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.ambilGambarTitle}"
 - assertVisible: "Kamera"
 - assertVisible: "Gallery"
@@ -195,8 +181,6 @@ tags:
 - tapOn:
     point: "540, 1430"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Tidak ada paket addon aktif.*|.*paket addon.*|.*Paket.*"
 - tapOn:
     point: "540, 1200"
@@ -244,6 +228,4 @@ tags:
 
 # Disable Airplane Mode (Restore Online Internet)
 - toggleAirplaneMode
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.daftar_karyawan_page.daftarKaryawanTitle}"

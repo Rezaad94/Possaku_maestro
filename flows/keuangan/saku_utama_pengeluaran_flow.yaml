@@ -70,7 +70,6 @@ tags:
     point: "${output.keuangan_page.totalPengeluaranInputPoint}"
 - inputText: "25000"
 - pressKey: "enter"
-- hideKeyboard
 # Simpan
 - tapOn:
     text: "${output.keuangan_page.simpanPengeluaranButton}"
@@ -134,4 +133,4 @@ tags:
 - tapOn:
     text: "${output.keuangan_page.backButton}"
     optional: true
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

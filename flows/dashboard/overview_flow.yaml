@@ -26,7 +26,6 @@ tags:
     optional: true
 
 # [DASH-01] Verify Overview metrics and cards are visible
-- assertVisible: "${output.dashboard_page.overviewLabel}"
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 - assertVisible: "${output.dashboard_page.totalTransaksiLabel}"
 - assertVisible: "${output.dashboard_page.totalProdukTerjualLabel}"

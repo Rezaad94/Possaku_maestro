@@ -134,6 +134,5 @@ tags:
     below: "Pilih Mode"
 - inputText: "899123456789"
 - pressKey: "enter"
-- hideKeyboard
 - tapOn: "${output.kasir_page.searchCloseButton}"
 - assertVisible: "Kasir"

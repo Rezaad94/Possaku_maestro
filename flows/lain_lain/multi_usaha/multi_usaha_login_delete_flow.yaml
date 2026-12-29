@@ -58,8 +58,6 @@ tags:
 - tapOn:
     point: "540, 1430"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Tidak ada paket addon aktif.*|.*paket addon.*|.*Paket.*"
 
 # Dismiss add-on dialog
@@ -84,7 +82,7 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # Navigate to Lain-Lain -> Multi Usaha
 - tapOn:
@@ -138,7 +136,7 @@ tags:
 - runScript:
     file: ../../../pages/delay.js
 
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-11] Kasir (Login Karyawan Cabang / Operasional Kasir)
 - tapOn:
@@ -147,8 +145,6 @@ tags:
 - tapOn:
     text: "Kasir\n.*"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Kasir.*|.*Transaksi.*|.*Kategori.*|.*Katalog.*"
 
 # Return to Home from Kasir
@@ -160,6 +156,4 @@ tags:
 - tapOn:
     point: "135, 1705"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

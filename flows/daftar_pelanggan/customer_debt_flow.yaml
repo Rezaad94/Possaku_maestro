@@ -97,7 +97,7 @@ tags:
 - tapOn:
     text: "${output.daftar_pelanggan_page.backButton}"
     optional: true
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [CUST-10] Download customer dept
 - tapOn:
@@ -123,4 +123,4 @@ tags:
 - tapOn: "${output.keuangan_page.backButton}"
 - tapOn: "${output.keuangan_page.backButton}"
 - tapOn: "${output.keuangan_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

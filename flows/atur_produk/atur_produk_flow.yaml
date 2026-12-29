@@ -46,5 +46,5 @@ tags:
 - tapOn:
     text: "${output.atur_produk_page.backButton}"
     optional: true
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

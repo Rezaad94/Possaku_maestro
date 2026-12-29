@@ -43,4 +43,4 @@ tags:
 - assertVisible: "${output.daftar_pelanggan_page.searchPelangganField}"
 - assertVisible: "${output.daftar_pelanggan_page.toggleDebtLabel}"
 - tapOn: "${output.daftar_pelanggan_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

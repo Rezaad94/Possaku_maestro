@@ -94,5 +94,5 @@ tags:
 
 # [PROD-29] Return to Dashboard
 - tapOn: "${output.atur_produk_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

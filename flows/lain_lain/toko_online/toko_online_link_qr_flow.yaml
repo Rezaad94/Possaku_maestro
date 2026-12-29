@@ -99,6 +99,4 @@ tags:
 # Return to Toko Online
 - tapOn:
     point: "${output.toko_online_page.kembaliBtnPoint}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.toko_online_page.tokoOnlineTitle}"

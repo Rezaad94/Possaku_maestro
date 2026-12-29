@@ -79,5 +79,5 @@ tags:
 - tapOn: "${output.keuangan_page.backButton}"
 - assertVisible: "${output.keuangan_page.headerTitle}"
 - tapOn: "${output.keuangan_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

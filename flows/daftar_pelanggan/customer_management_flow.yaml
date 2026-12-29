@@ -120,4 +120,4 @@ tags:
     point: "540, 1098"
 - assertVisible: "${output.daftar_pelanggan_page.headerTitle}"
 - tapOn: "${output.daftar_pelanggan_page.backButton}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

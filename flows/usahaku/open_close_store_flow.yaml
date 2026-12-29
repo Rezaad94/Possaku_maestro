@@ -64,8 +64,6 @@ tags:
 
 # [USAHA-03] Verify Store Status on Home Dashboard is Tutup
 - tapOn: "${output.dashboard_page.homeTab}"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.dashboard_page.storeStatusLabelTutup}"
 - assertVisible: "${output.dashboard_page.jamOperasionalBukaInfo}"
 
@@ -83,7 +81,5 @@ tags:
 
 # [USAHA-05] Verify Store Status on Home Dashboard is Buka again
 - tapOn: "${output.dashboard_page.homeTab}"
-- runScript:
-    file: ../../pages/delay.js
 - assertVisible: "${output.dashboard_page.storeStatusLabelBuka}"
 - assertVisible: "${output.dashboard_page.jamOperasionalTutupInfo}"

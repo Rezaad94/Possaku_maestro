@@ -69,5 +69,5 @@ tags:
 - tapOn:
     text: "${output.keuangan_page.backButton}"
     optional: true
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 

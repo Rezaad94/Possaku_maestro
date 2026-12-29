@@ -88,4 +88,4 @@ tags:
     point: "${output.cetak_struk_page.transaksiBaruSuccessPoint}"
 - tapOn:
     point: "${output.cetak_struk_page.backButtonPoint}"
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

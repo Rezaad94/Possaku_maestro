@@ -38,9 +38,7 @@ tags:
 - tapOn:
     point: "135, 1705"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-05] Atur Produk for Branch Store
 - tapOn:
@@ -49,8 +47,6 @@ tags:
 - tapOn:
     point: "222, 1206"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Produk.*|.*Kategori.*"
 
 # Dismiss coachmark if present
@@ -64,21 +60,15 @@ tags:
 - tapOn:
     point: "73, 136"
     optional: true
-- runScript:
-    file: ../../../pages/delay.js
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-06] Keuangan for Branch Store
 - tapOn:
     point: "135, 1490"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Saku Utama.*|.*Keuangan.*|.*Laporan.*"
 - tapOn:
     point: "73, 136"
-- runScript:
-    file: ../../../pages/delay.js
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # Navigate to Lain-Lain
 - tapOn:
@@ -116,9 +106,7 @@ tags:
 - assertVisible: ".*Toko Online.*|.*Pengaturan Toko.*"
 - tapOn:
     point: "73, 136"
-- runScript:
-    file: ../../../pages/delay.js
-- assertVisible: "${output.dashboard_page.overviewLabel}"
+- assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # Open Lain-Lain for Daftar Karyawan
 - tapOn:
@@ -143,8 +131,6 @@ tags:
     optional: true
 - assertVisible: ".*Daftar Karyawan.*"
 - tapOn: "Kembali"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-09] Daftar Pelanggan for Branch Store (from Home Operasional Grid)
@@ -160,15 +146,11 @@ tags:
     optional: true
 - assertVisible: ".*Daftar Pelanggan.*"
 - tapOn: "Kembali"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"
 
 # [MULTI-10] Pengaturan Usaha for Branch Store
 # Switch to Usahaku (Tab 3)
 - tapOn: "${output.dashboard_page.usahakuTab}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: ".*Usahaku.*|.*Informasi Usaha.*"
 
 # Verify / Inspect Informasi Usaha
@@ -186,6 +168,4 @@ tags:
 
 # Return to Home/Beranda
 - tapOn: "${output.dashboard_page.homeTab}"
-- runScript:
-    file: ../../../pages/delay.js
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

@@ -1,4 +1,7 @@
 appId: ${APP_ID}
+tags:
+  - regression-p0
+  - auth
 ---
 - runScript:
     file: ../../pages/login/login_credential.js

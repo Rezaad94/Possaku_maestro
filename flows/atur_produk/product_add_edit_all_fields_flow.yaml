@@ -59,13 +59,16 @@ tags:
 # Fill Nama Produk
 - tapOn:
     below: "${output.atur_produk_page.namaProdukLabel}"
+    above: "Fitur Booking Order"
 - inputText: "Kopi Luwak Premium"
 - pressKey: "enter"
 
 # Scroll down to Satuan and Stock section
-- swipe:
-    start: "50%,80%"
-    end: "50%,35%"
+- scrollUntilVisible:
+    element:
+      text: "Tentukan Satuan"
+    direction: DOWN
+    centerElement: true
 
 # Fill Satuan
 - tapOn: "Tentukan Satuan"
@@ -77,30 +80,36 @@ tags:
 # Fill Jumlah Stok & Desimal
 - tapOn:
     below: "${output.atur_produk_page.jumlahStokLabel}"
+    above: "${output.atur_produk_page.decimalStockCheckbox}"
 - inputText: "100"
 - pressKey: "enter"
 - tapOn: "${output.atur_produk_page.decimalStockCheckbox}"
 
 # Scroll down to Pricing and Barcode section
-- swipe:
-    start: "50%,80%"
-    end: "50%,25%"
+- scrollUntilVisible:
+    element:
+      text: "${output.atur_produk_page.hargaJualLabel}"
+    direction: DOWN
+    centerElement: true
 
 # Fill Harga Jual
 - tapOn:
     below: "${output.atur_produk_page.hargaJualLabel}"
+    above: "${output.atur_produk_page.hargaModalLabel}"
 - inputText: "50000"
 - pressKey: "enter"
 
 # Fill Harga Modal
 - tapOn:
     below: "${output.atur_produk_page.hargaModalLabel}"
+    above: "${output.atur_produk_page.kodeBarcodeLabel}"
 - inputText: "30000"
 - pressKey: "enter"
 
 # Fill Kode Barcode
 - tapOn:
     below: "${output.atur_produk_page.kodeBarcodeLabel}"
+    above: "${output.atur_produk_page.saveProductButton}"
 - inputText: "8991234567890"
 - pressKey: "enter"
 
@@ -145,6 +154,7 @@ tags:
 # Update Nama Produk
 - tapOn:
     below: "${output.atur_produk_page.namaProdukLabel}"
+    above: "${output.atur_produk_page.updateProductButton}"
 - eraseText: 25
 - inputText: "Kopi Luwak Istimewa"
 - pressKey: "enter"
@@ -174,5 +184,5 @@ tags:
 - assertVisible: "${output.atur_produk_page.headerTitle}"
 
 # [PROD-33] Return to Dashboard from Atur Produk
-- tapOn: "${output.atur_produk_page.backButton}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

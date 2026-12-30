@@ -57,15 +57,20 @@ tags:
 # [PROD-26] Add product with single variant (pro only) field verification
 - tapOn:
     below: "Nama Produk"
+    above: "Fitur Booking Order"
 - inputText: "Produk Single Test"
 - pressKey: "enter"
-- swipe:
-    start: "50%,75%"
-    end: "50%,25%"
+- scrollUntilVisible:
+    element:
+      text: "${output.atur_produk_page.hargaJualLabel}"
+    direction: DOWN
+    centerElement: true
 - assertVisible: "${output.atur_produk_page.hargaJualLabel}"
-- swipe:
-    start: "50%,75%"
-    end: "50%,35%"
+- scrollUntilVisible:
+    element:
+      text: "${output.atur_produk_page.hargaModalLabel}"
+    direction: DOWN
+    centerElement: true
 - assertVisible: "${output.atur_produk_page.hargaModalLabel}"
 - assertVisible: "${output.atur_produk_page.kodeBarcodeLabel}"
 

@@ -66,13 +66,12 @@ tags:
 - tapOn: "${output.daftar_pelanggan_page.updateButton}"
 - assertVisible: "${output.daftar_pelanggan_page.formTitleUpdate}"
 - tapOn:
-    point: "540, 793"
+    below: "${output.daftar_pelanggan_page.namaLengkapLabel}"
+    above: "${output.daftar_pelanggan_page.nomorHpLabel}"
 - eraseText: 25
 - inputText: "Budi Auto Edit"
-- tapOn:
-    point: "300, 140"
-- tapOn:
-    point: "540, 1667"
+- tapOn: "${output.daftar_pelanggan_page.namaLengkapLabel}"
+- tapOn: "${output.daftar_pelanggan_page.simpanButton}"
 - assertVisible: "${output.daftar_pelanggan_page.headerTitle}"
 
 # [CUST-06] Validation: Delete customer with debt blocked
@@ -113,12 +112,14 @@ tags:
 - eraseText: 25
 - inputText: "Budi Auto Edit"
 - pressKey: "enter"
-- tapOn: ".*Budi Auto Edit.*"
+- tapOn:
+    text: ".*Budi Auto Edit.*"
+    below: "${output.daftar_pelanggan_page.toggleDebtLabel}"
 - assertVisible: "${output.daftar_pelanggan_page.detailTitle}"
 - tapOn: "${output.daftar_pelanggan_page.hapusPelangganButton}"
 - assertVisible: "${output.daftar_pelanggan_page.konfirmasiDeleteTitle}"
 - tapOn:
     point: "540, 1098"
 - assertVisible: "${output.daftar_pelanggan_page.headerTitle}"
-- tapOn: "${output.daftar_pelanggan_page.backButton}"
+- back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

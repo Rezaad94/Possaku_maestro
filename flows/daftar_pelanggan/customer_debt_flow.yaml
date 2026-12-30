@@ -103,10 +103,11 @@ tags:
     point: "205, 1490"
 - assertVisible: "${output.keuangan_page.headerTitle}"
 - tapOn: "${output.keuangan_page.sakuUtamaCard}"
-- swipe:
-    start: "85%,25%"
-    end: "15%,25%"
-- tapOn: "${output.keuangan_page.tabHutangPelanggan}"
+- scrollUntilVisible:
+    element:
+      text: "${output.keuangan_page.menuHutangPelanggan}"
+    direction: DOWN
+- tapOn: "${output.keuangan_page.menuHutangPelanggan}"
 - assertVisible: "${output.keuangan_page.hutangPelangganTitle}"
 - tapOn:
     point: "${output.keuangan_page.downloadReportPoint}"

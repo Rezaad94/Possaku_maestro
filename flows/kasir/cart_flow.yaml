@@ -55,7 +55,9 @@ tags:
           commands:
             - back
 - tapOn: "${output.kasir_page.homeTabButton}"
-- tapOn: "${output.kasir_page.kasirMenuButton}"
+- assertVisible: "Operasional"
+- tapOn:
+    point: "19%,60%"
 - tapOn:
     text: "Mengerti"
     optional: true
@@ -74,9 +76,9 @@ tags:
 - assertVisible: ".*Sudah termasuk pajak.*"
 
 # [KASIR-27] Verify total if tax inactive
-- tapOn: "Kembali"
+- back
 - assertVisible: "Kasir"
-- tapOn: "Kembali"
+- back
 - assertVisible: ".*Selamat datang.*"
 - tapOn: "${output.kasir_page.usahakuTabButton}"
 - runFlow:
@@ -104,7 +106,9 @@ tags:
           commands:
             - back
 - tapOn: "${output.kasir_page.homeTabButton}"
-- tapOn: "${output.kasir_page.kasirMenuButton}"
+- assertVisible: "Operasional"
+- tapOn:
+    point: "19%,60%"
 - tapOn: "${output.kasir_page.cartButtonRegex}"
 - runFlow:
     when:

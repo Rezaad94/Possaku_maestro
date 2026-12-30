@@ -1,6 +1,6 @@
 output.kasir_page = {
   // Navigation / Dashboard
-  kasirMenuButton: "Kasir\\n.*",
+  kasirMenuButton: "Kasir(\\n.*)?",
   kasirBackButtonPoint: "73,136",
 
   // Catalog / Products

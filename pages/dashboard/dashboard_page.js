@@ -15,7 +15,7 @@ output.dashboard_page = {
   jamOperasionalTutupInfo: "Jam operasional akan tutup pada .* atau geser untuk menutup >>>",
   
   // Dashboard Operasional Grid Menus
-  kasirMenuButton: "Kasir\\n.*",
+  kasirMenuButton: "Kasir(\\n.*)?",
   aturProdukMenuButton: "Atur\\nProduk.*",
   daftarPelangganMenuButton: "Daftar\\nPelanggan.*",
   keuanganMenuButton: "Keuangan",

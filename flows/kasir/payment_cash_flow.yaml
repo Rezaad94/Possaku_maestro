@@ -112,7 +112,7 @@ tags:
 - tapOn:
     below: "Catatan Pesanan"
 - inputText: "Catatan Tunai"
-- tapOn: "Pembayaran"
+- tapOn: "Catatan Pesanan"
 
 # [KASIR-33] Pay with exact money
 - scrollUntilVisible:
@@ -174,6 +174,16 @@ tags:
 - tapOn: "${output.kasir_page.cartPayButton}"
 - tapOn: "${output.kasir_page.payMethodTunai}"
 - scroll
+- swipe:
+    start: "80%,77%"
+    end: "20%,77%"
+- runFlow:
+    when:
+      notVisible: "${output.kasir_page.payExcessCashButton}"
+    commands:
+      - swipe:
+          start: "80%,77%"
+          end: "20%,77%"
 - tapOn: "${output.kasir_page.payExcessCashButton}"
 - tapOn: "${output.kasir_page.payFinishButton}"
 - extendedWaitUntil:
@@ -201,7 +211,7 @@ tags:
 - assertVisible: "Kasir"
 
 # [KASIR-35b] Verify Nota with Pelanggan, Diskon, PPN, Payment Method, and Total
-- tapOn: "Kembali"
+- back
 - assertVisible: ".*Selamat datang.*"
 - tapOn: "${output.kasir_page.usahakuTabButton}"
 - runFlow:

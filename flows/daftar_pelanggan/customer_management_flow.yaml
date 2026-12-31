@@ -99,9 +99,11 @@ tags:
       visible: "Konfirmasi.*"
     commands:
       - tapOn: "Tidak"
-- tapOn:
-    text: "${output.daftar_pelanggan_page.backButton}"
-    optional: true
+- runFlow:
+    when:
+      visible: "${output.daftar_pelanggan_page.detailTitle}"
+    commands:
+      - back
 - assertVisible: "${output.daftar_pelanggan_page.headerTitle}"
 - tapOn:
     point: "${output.daftar_pelanggan_page.toggleDebtSwitchPoint}"

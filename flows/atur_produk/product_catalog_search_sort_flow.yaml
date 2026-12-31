@@ -35,6 +35,11 @@ tags:
 # [PROD-04] Show product by category appear
 - assertVisible: "${output.atur_produk_page.categorySemuaRegex}"
 - tapOn: "${output.atur_produk_page.categorySembakoRegex}"
+- scrollUntilVisible:
+    element:
+      text: "BO\\nberas oye.*"
+    direction: DOWN
+    timeout: 15000
 - assertVisible: "BO\\nberas oye.*"
 - tapOn: "${output.atur_produk_page.categorySemuaRegex}"
 

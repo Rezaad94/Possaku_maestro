@@ -38,5 +38,9 @@ tags:
 - tapOn:
     text: "${output.keuangan_page.backButton}"
     optional: true
-- back
+- runFlow:
+    when:
+      visible: "${output.keuangan_page.sakuUtamaCard}"
+    commands:
+      - back
 - assertVisible: "${output.dashboard_page.totalPenjualanLabel}"

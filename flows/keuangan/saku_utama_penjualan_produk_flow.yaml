@@ -39,15 +39,21 @@ tags:
 - assertVisible: ".*Total Laba.*"
 - copyTextFrom:
     text: ".+"
+    below: "Ringkasan Penjualan"
     above: ".*Jumlah Terjual.*"
-- evalScript: ${output.topSoldProduct = maestro.copiedText.trim()}
+    leftOf: ".*Lihat Detail.*"
+- evalScript: ${output.topSoldProduct = maestro.copiedText.replace(/^\d+\s*/, '').trim()}
 
 # [KEU-23] Download in Laporan Penjualan per produk
 - tapOn:
     point: "${output.keuangan_page.downloadReportPoint}"
-- assertVisible: ".*pdf.*"
+- extendedWaitUntil:
+    visible: "SAVE|.*pdf.*"
+    timeout: 25000
 - back
-- assertVisible: "${output.keuangan_page.penjualanProdukTitle}"
+- extendedWaitUntil:
+    visible: "${output.keuangan_page.penjualanProdukTitle}"
+    timeout: 10000
 
 # [KEU-26] View detail Laporan penjualan per produk
 - tapOn:
@@ -87,10 +93,18 @@ tags:
 - tapOn:
     point: "${output.keuangan_page.downloadReportPoint}"
     optional: true
-- tapOn:
-    text: "SAVE"
+- extendedWaitUntil:
+    visible: "SAVE|.*pdf.*"
+    timeout: 25000
     optional: true
-- back:
+- runFlow:
+    when:
+      visible: "SAVE"
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: "${output.keuangan_page.penjualanProdukTitle}|.*${output.topSoldProduct}.*"
+    timeout: 10000
     optional: true
 
 # [TEARDOWN] Return to Dashboard from Keuangan

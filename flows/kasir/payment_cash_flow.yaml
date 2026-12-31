@@ -73,15 +73,13 @@ tags:
     point: "${output.kasir_page.cartTopCustomerPoint}"
 - assertVisible: "Pilih Pelanggan"
 - tapOn:
-    point: "880, 950"
-- tapOn:
-    point: "880, 1220"
+    point: "85%,52%"
 - runFlow:
     when:
       visible: "Pilih Pelanggan"
     commands:
       - tapOn:
-          point: "880, 1220"
+          point: "85%,52%"
 - assertVisible: "Keranjang"
 - copyTextFrom:
     text: "Rp[0-9.]+"
@@ -112,7 +110,7 @@ tags:
 - tapOn:
     below: "Catatan Pesanan"
 - inputText: "Catatan Tunai"
-- tapOn: "Catatan Pesanan"
+- hideKeyboard
 
 # [KASIR-33] Pay with exact money
 - scrollUntilVisible:
@@ -264,15 +262,13 @@ tags:
     point: "${output.kasir_page.cartTopCustomerPoint}"
 - assertVisible: "Pilih Pelanggan"
 - tapOn:
-    point: "880, 950"
-- tapOn:
-    point: "880, 1220"
+    point: "85%,52%"
 - runFlow:
     when:
       visible: "Pilih Pelanggan"
     commands:
       - tapOn:
-          point: "880, 1220"
+          point: "85%,52%"
 - assertVisible: "Keranjang"
 - tapOn:
     point: "${output.kasir_page.cartBottomDiscountPoint}"
